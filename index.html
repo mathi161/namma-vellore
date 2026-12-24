@@ -12,7 +12,7 @@ section{background:linear-gradient(#ffe4bf,#ffbd76);position:relative;isolation:
 <path fill="#d5824f" d="M0 355L260 309 500 355 880 223 935 235 1060 170 1190 212 1360 89 1400 95V410H0Z"/>
 <path fill="#653e38" d="M0 340L300 375 650 310 780 330 960 270 1120 310 1400 180V410H0Z"/>
 <g transform="translate(1090 328)"><use href="#tier"/><use href="#tier" transform="translate(0 -33) scale(.92)"/><use href="#tier" transform="translate(0 -63) scale(.84)"/><use href="#tier" transform="translate(0 -90) scale(.76)"/><use href="#tier" transform="translate(0 -115) scale(.68)"/><use href="#tier" transform="translate(0 -137) scale(.6)"/><use href="#tier" transform="translate(0 -157) scale(.52)"/><path d="M-30-175Q0-211 30-175Z" fill="#683127"/><path d="M0-190v-12M-16-184v-10M16-184v-10" stroke="#683127" stroke-width="5"/></g>
-<path class="birds" d="M806 165q13-4 22 8q4-13 18-15m-3-31q10-3 16 6q6-10 16-10" fill="none" stroke="#463535" stroke-width="4"/>
+<path class="birds second" d="M806 165q13-4 22 8q4-13 18-15m-3-31q10-3 16 6q6-10 16-10" fill="none" stroke="#463535" stroke-width="4"/><path class="birds flock" d="M806 165q13-4 22 8q4-13 18-15m-3-31q10-3 16 6q6-10 16-10" fill="none" stroke="#463535" stroke-width="4"/>
 <path fill="url(#stone)" stroke="#542f2c" stroke-width="6" d="M300 396L932 319H1400V411H300Z M785 402L796 306H940L952 403Z M1190 405L1200 281H1360L1376 405Z"/>
 <path stroke="#522e27" stroke-width="22" stroke-dasharray="17 9" d="M793 302H941M1200 278H1360"/>
 <path fill="#15494b" d="M0 394H1400V470H0Z"/><path class="ripples" d="M0 410H370M250 428H550M700 408H1400M970 420H1220M1020 432H1150M1040 449H1110M530 458H770" stroke="#e5ab63" stroke-width="4"/></svg></section>
@@ -82,14 +82,19 @@ article{padding:18px 0 33vw}article p{max-width:100%;font-size:15px}
 section svg{height:34vw;width:100%}
 .choices button{padding:7px 12px;font-size:13px}
 }
+section .second{display:none}
 @media(prefers-reduced-motion:no-preference){
+section .second{display:block}
 html{scroll-behavior:smooth}
 section:before,.stars,.birds,.sun,section svg>path,section svg>g,article,small{transition:opacity .6s,transform .75s,filter .6s,color .5s,fill .6s,stroke .6s}
-@keyframes glide{from{transform:translate(-130px,40px)}to{transform:translate(0,0)}}
+@keyframes glide{0%{transform:translate(-160px,37px);opacity:0}8%{opacity:1}34%{transform:translate(60px,-23px)}59%{transform:translate(256px,-12px)}88%{opacity:1}100%{transform:translate(590px,-93px);opacity:0}}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
 @keyframes ripple{from{transform:translateX(-16px);opacity:.52}to{transform:translateX(16px);opacity:1}}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.birds{animation:glide 4.6s ease-out}
-.ripples{animation:ripple 1.5s ease-in-out 3 alternate}
+section:not(.night) .birds{animation:glide 20s linear -4s infinite}
+section:not(.night) .second{animation-delay:-14s;transform-origin:830px 160px;scale:.83;translate:0 -28px}
+.night .stars{animation:twinkle 3.8s ease-in-out infinite alternate}
+.ripples{animation:ripple 3.3s ease-in-out infinite alternate}
 article,.grid>div,dialog[open],details[open] p{animation:appear .32s ease-out}
 .grid img,.more,aside a,nav a,.choices button,#sky{transition:transform .22s,box-shadow .22s,background-color .22s}
 button:active,aside a:active,.grid img:active{transform:scale(.96)}
