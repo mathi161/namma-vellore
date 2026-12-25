@@ -3,7 +3,28 @@
 *{box-sizing:border-box}body{margin:0;color:#123c40;font:17px/1.95 system-ui,sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between;gap:2rem}header,main,footer{width:min(88%,1120px);margin:auto}header{padding:20px 0}b{font-size:1.25rem}nav a{text-decoration:none;font-size:15px}a{color:inherit;text-underline-offset:5px}a:hover{color:#ab431b}
 section{background:linear-gradient(#ffe4bf,#ffbd76);position:relative;isolation:isolate;overflow:hidden}article{width:min(88%,1120px);margin:auto;padding:90px 0 190px}svg{position:absolute;bottom:0;right:0;width:100%;z-index:-1}h1{font-size:clamp(3rem,7.4vw,7rem);line-height:1.5;margin:0}article p{max-width:26em;margin:0;font-weight:500}small{letter-spacing:.24em;font:bold 14px monospace;color:#93411e;letter-spacing:.2em}main{padding:28px 0}details{border-bottom:1px solid #ccd9d6;padding:21px 0}summary{cursor:pointer;font-weight:bold;font-size:1.25rem}details p{max-width:850px}details a{color:#156566;font-size:15px}footer{padding:22px 0 48px;font-size:14px}summary::marker{color:#c45728}
 @media(max-width:850px){article{padding:42px 0 39vw}svg{width:145%}header{flex-wrap:wrap;gap:8px}nav{gap:14px;flex-wrap:wrap}nav a{font-size:14px}summary{font-size:1.05rem}}
-#temple{padding:20px 0 34px;border-bottom:1px solid #ccd9d6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:40px 26px}.grid>div{display:flex;flex-direction:column;min-width:0}.grid img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:12px}.grid strong{margin-top:12px;color:#93411e;font-size:15px}.grid h2{font-size:1.22rem;margin:0;line-height:1.6}.grid p{margin:10px 0 18px;font-size:16px}.grid aside{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:bold;color:#156566}.credit{margin-top:12px;font-size:13px;color:#495e60}#temple{scroll-margin-top:12px}</style>
+#temple{padding:20px 0 34px;border-bottom:1px solid #ccd9d6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:40px 26px}.grid>div{display:flex;flex-direction:column;min-width:0}.grid img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:12px}.grid strong{margin-top:12px;color:#93411e;font-size:15px}.grid h2{font-size:1.22rem;margin:0;line-height:1.6}.grid p{margin:10px 0 18px;font-size:16px}.grid aside{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:bold;color:#156566}.credit{margin-top:12px;font-size:13px;color:#495e60}#temple{scroll-margin-top:12px}
+#food{padding:26px 0;scroll-margin-top:12px}
+#food h2{margin:0 0 16px;font-size:clamp(20px,3vw,26px)}
+#food .filter-group,#food .card-links{display:flex;flex-wrap:wrap;gap:9px}
+#food button{border-radius:26px;border:1px solid #bed4cf;color:#124e4b;background:white;padding:9px 15px;font:600 14px/1.65 system-ui;cursor:pointer}
+#food button.active{background:#124e4b;border-color:#124e4b;color:white}
+#food button:hover{box-shadow:0 0 0 2px #c68049}
+.food-note{font-size:14px;color:#495e60;margin:12px 0 22px}
+#food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,312px),1fr));gap:18px}
+#food .card,.food-spotlight{border:1px solid #d5e4df;border-radius:16px;padding:clamp(16px,2vw,24px);overflow-wrap:anywhere}
+#food .card{display:flex;flex-direction:column;background:linear-gradient(#f5faf8,white 50%)}
+#food .card-tag{font-size:14px;font-weight:600;color:#93411e}
+#food h3{font-size:18px;line-height:1.7;margin:10px 0 0}
+#food h3 span{display:block;font-size:15px;color:#48615d;font-weight:500}
+#food .card p,.food-spotlight p{margin:12px 0 18px;font-size:15px}
+#food .card-links{margin-top:auto}
+#food a{font:600 14px/1.7 system-ui;color:#124e4b}
+#food .card-links a{flex:1;text-align:center;background:#eff7f4;border:1px solid #bed4cf;padding:10px 5px;text-decoration:none;border-radius:11px}
+#food .card-links a:hover{background:#dcefeb}
+.food-spotlight{margin-top:22px;background:#fff5e8;border-color:#f4dab8}
+#food .food-spotlight h3{margin:0;color:#93411e}
+</style>
 <header><b>நம்ம வேலூர்</b><nav><a href="#fort">வரலாறு</a><a href="#temple">கோயில்கள்</a><a href="#food">உணவு</a></nav></header>
 <section><article><small>TAMIL NADU / INDIA</small><h1>வேலூர்</h1><p>கோட்டையின் அகழிக்கரையில் தொடங்கி, ஸ்ரீபுரம் வரை நகரைச் சுற்றிப் பார்க்க ஒரு சிறிய வழிகாட்டி.</p><button id="sky" type="button"><span aria-hidden="true">☾</span> இரவுக் காட்சி</button></article>
 <div class="vista"><div class="lake"><img src="vellore-hd.jpg" width="2400" height="1600" alt="வேலூர் கோட்டை மதிலும் அகழியும்" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
@@ -16,7 +37,102 @@ section{background:linear-gradient(#ffe4bf,#ffbd76);position:relative;isolation:
 <div><img loading="lazy" width="640" height="400" src="temple3.jpg" alt="பாலமதி மலை · பாலமதி முருகன் காணொளி முன்னோட்டம்"><strong>பாலமதி மலை</strong><h2>பாலமதி முருகன்</h2><p>வேலூர் நகரின் தென்கிழக்கே கிழக்குத் தொடர்ச்சி மலையின் ஒரு பகுதியான பாலமதி மலை உச்சியில் பாலமுருகன் கோயில் அமைந்துள்ளது.</p><aside><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%AE%AA%E0%AE%BE%E0%AE%B2%E0%AE%AE%E0%AE%A4%E0%AE%BF%20%E0%AE%AE%E0%AF%81%E0%AE%B0%E0%AF%81%E0%AE%95%E0%AE%A9%E0%AF%8D%20%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D%20%E0%AE%B5%E0%AF%87%E0%AE%B2%E0%AF%82%E0%AE%B0%E0%AF%8D">வரைபடம்</a><a href="https://www.youtube.com/watch?v=QZLXLZLVmh8">▶ YouTube</a></aside><div class="sources"><a class="credit" href="https://en.wikipedia.org/wiki/Palamathi_Hills">தகவல் · விக்கிப்பீடியா | படம் · YouTube முன்னோட்டம்</a></div></div>
 <div><img loading="lazy" width="640" height="400" src="temple4.jpg" alt="ஸ்ரீபுரம் · ஸ்ரீ லட்சுமி நாராயணி பொற்கோயில்"><strong>ஸ்ரீபுரம்</strong><h2>ஸ்ரீ லட்சுமி நாராயணி பொற்கோயில்</h2><p>ஸ்ரீ நாராயணி பீடம் கட்டிய இந்தக் கோயிலில் செப்புத் தகடுகளின் மீது பல அடுக்குகளாக மெல்லிய தங்கத் தாள்களைப் பதித்திருக்கிறார்கள்.</p><aside><a href="https://www.google.com/maps/search/?api=1&amp;query=Sripuram%20Golden%20temple%20vellore">வரைபடம்</a><a href="https://www.youtube.com/watch?v=SuoK02mUZa8" title="பௌர்ணமி யாகம்" aria-label="YouTube · பௌர்ணமி யாகம்">▶ YouTube</a></aside><div class="sources"><a class="credit" href="https://vellore.nic.in/tourist-place/golden-temple-sripuram/">தகவல் & படம் · வேலூர் மாவட்ட நிர்வாகம்</a></div></div>
 <div><img loading="lazy" width="640" height="400" src="singiri.jpg" alt="சிங்கிரி கோயில் · லட்சுமி நரசிம்மர்"><strong>சிங்கிரி கோயில்</strong><h2>லட்சுமி நரசிம்மர்</h2><p>சிறு குன்றின் மேல் அமைந்துள்ள கோயிலை அடைய சுமார் நூறு படிகள் ஏற வேண்டும். இங்கு நரசிம்மர் தனது வலது மடியில் லட்சுமி தேவியை அமர்த்திய கோலத்தில் காட்சி தருகிறார்.</p><aside><a href="https://www.google.com/maps/search/?api=1&amp;query=%E0%AE%9A%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B0%E0%AE%BF%20%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D%20%E0%AE%A8%E0%AE%B0%E0%AE%9A%E0%AE%BF%E0%AE%AE%E0%AF%8D%E0%AE%AE%E0%AE%B0%E0%AF%8D%20%E0%AE%B5%E0%AF%87%E0%AE%B2%E0%AF%82%E0%AE%B0%E0%AF%8D">வரைபடம்</a><a href="https://www.youtube.com/watch?v=5xd4pMsmZGc">▶ YouTube</a></aside><div class="sources"><a class="credit" href="https://www.trawell.in/tamilnadu/vellore/lakshmi-narasimha-temple-singiri-koil">தகவல் · Trawell</a> · <a class="credit" href="https://tamilnadu-favtourism.blogspot.com/2018/08/lakshmi-narsimha-swamy-temple-singirikoil-temple.html">படம் · Tamilnadu Tourism வலைப்பதிவு</a></div></div></div></div>
-<details id="food"><summary>அருகிலுள்ள ஆற்காட்டின் மக்கன் பேடா</summary><p>வேலூரிலிருந்து ஆற்காடு பக்கம் சென்றால் இந்த இனிப்பைச் சுவைத்துப் பாருங்கள். மைதாவையும் சர்க்கரை சேர்க்காத பால்கோவாவையும் பிசைந்து, உள்ளே உலர் பழங்களை வைத்து, எண்ணெயில் பொரித்துச் சர்க்கரைப் பாகில் ஊறவைக்கிறார்கள்.</p><a href="https://ranipet.nic.in/culinary-delight/arcot-makkan-peda-sweet/">ஆதாரம் · இராணிப்பேட்டை மாவட்ட நிர்வாகம்</a></details>
+<div id="food" role="region" aria-labelledby="food-title">
+  <h2 id="food-title">உணவு &amp; உணவகங்கள்</h2>
+
+  <div class="filter-group" role="group" aria-label="உணவக வகைகள்">
+    <button type="button" aria-pressed="true" class="filter-btn active" data-food-filter="all">அனைத்தும்</button>
+    <button type="button" aria-pressed="false" class="filter-btn" data-food-filter="veg">சைவம்</button>
+    <button type="button" aria-pressed="false" class="filter-btn" data-food-filter="nonveg">அசைவம் &amp; பலவகை</button>
+    <button type="button" aria-pressed="false" class="filter-btn" data-food-filter="sweets">பேக்கரி &amp; இனிப்பு</button>
+  </div>
+
+  <p class="food-note">திறந்திருக்கும் நேரம் மாறலாம். செல்லும் முன் உறுதிப்படுத்திக்கொள்ளுங்கள்.</p>
+  <div class="card-grid" id="food-grid">
+    <div role="article" class="card" data-category="nonveg">
+      <span class="card-tag">கிரீன் சர்க்கிள் · 6:30 AM – 10:30 PM</span>
+      <h3>தி வேலூர் கிச்சன்<span lang="en">The Vellore Kitchen</span></h3>
+      <p>குடும்பத்துடன் செல்ல ஏற்ற சைவ மற்றும் அசைவ உணவகம். ஆப்பம்-ஆட்டுக்கால் பாயா, மட்டன் பிரியாணி, பன் பரோட்டா ஆகியவை இங்கு பிரபலம்.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Vellore+Kitchen+Green+Circle+Vellore" target="_blank" rel="noopener">வரைபடம்</a>
+        <a href="https://www.thevellorekitchen.in/" target="_blank" rel="noopener">இணையதளம்</a>
+      </div>
+    </div>
+
+    <div role="article" class="card" data-category="nonveg">
+      <span class="card-tag">காட்பாடி · 11:00 AM – 11:30 PM</span>
+      <h3>சைத்தூன் உணவகம்<span lang="en">Zaitoon Restaurant</span></h3>
+      <p>வி.ஐ.டி அருகே உள்ள பிரபல அரேபிய மற்றும் பலவகை உணவகம். கிரில் பிளாட்டர், தந்தூரி, பிரியாணி மற்றும் குனாபா இனிப்புக்கு புகழ்பெற்றது.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Zaitoon+Restaurant+Katpadi+VIT+Vellore" target="_blank" rel="noopener">வரைபடம்</a>
+        <a href="https://www.thezaitoon.com/" target="_blank" rel="noopener">இணையதளம்</a>
+      </div>
+    </div>
+
+    <div role="article" class="card" data-category="nonveg">
+      <span class="card-tag">கொசப்பேட்டை · 11:00 AM – 10:00 PM</span>
+      <h3>டார்லிங் நம்ம வீடு<span lang="en">Darling Namma Veedu</span></h3>
+      <p>வேலூர் நகரின் மையத்தில் சைவ மற்றும் அசைவ உணவுகளை வழங்கும் பாரம்பரிய உணவகம். மட்டன் பிரியாணி மற்றும் மிளகு கோழி கிரேவி இங்கு சிறப்பு.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Darling+Namma+Veedu+Kosapet+Vellore" target="_blank" rel="noopener">வரைபடம்</a>
+        <a href="http://darlingresidency.com/" target="_blank" rel="noopener">இணையதளம்</a>
+      </div>
+    </div>
+
+    <div role="article" class="card" data-category="veg">
+      <span class="card-tag">கிரீன் சர்க்கிள் · 6:00 AM – 10:30 PM</span>
+      <h3>ஆர்யாஸ் பியூர் வெஜ்<span lang="en">Aryaas Pure Veg</span></h3>
+      <p>புதிய பேருந்து நிலையம் அருகே அமைந்துள்ள சுத்த சைவ உணவகம். வாழை இலை மதிய உணவு, மொறுமொறு தோசை, சாம்பார் மற்றும் பில்டர் காபிக்கு ஏற்ற இடம்.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Aryaas+Pure+Veg+Green+Circle+Vellore" target="_blank" rel="noopener">வரைபடம்</a>
+      </div>
+    </div>
+
+    <div role="article" class="card" data-category="veg">
+      <span class="card-tag">தொட்டபாளையம் · 7:00 AM – 11:00 PM</span>
+      <h3>ஹோட்டல் சரவண பவன்<span lang="en">Saravana Bhavan</span></h3>
+      <p>புதிய பேருந்து நிலையம் எதிரே உள்ள பாரம்பரிய தென்னிந்திய சைவ உணவகம். மினி இட்லி, மசாலா தோசை மற்றும் பில்டர் காபி இங்கு பிரபலம்.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Saravana+Bhavan+New+Bus+Stand+Thottapalayam+Vellore" target="_blank" rel="noopener">வரைபடம்</a>
+        <a href="https://saravanabhavan.com/" target="_blank" rel="noopener">இணையதளம்</a>
+      </div>
+    </div>
+
+    <div role="article" class="card" data-category="veg">
+      <span class="card-tag">சத்துவாச்சாரி · 7:00 AM – 11:00 PM</span>
+      <h3>பி.என்.எஸ் நட்சத்திரா - பிருந்தாவன்</h3>
+      <p>சென்னை–பெங்களூரு நெடுஞ்சாலையில் அமைந்துள்ள உயர்தர சைவ உணவகம். பாரம்பரிய தமிழ் உணவு வகைகளும் ஞாயிறு மதிய பஃபே உணவும் இங்கு சிறப்பு.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=PNS+Nakshatra+Brindavan+Sathuvachari+Vellore" target="_blank" rel="noopener">வரைபடம்</a>
+        <a href="https://www.hotelpnsnakshatra.com/" target="_blank" rel="noopener">இணையதளம்</a>
+      </div>
+    </div>
+
+    <div role="article" class="card" data-category="sweets">
+      <span class="card-tag">அண்ணா சாலை, கொசப்பேட்டை · 9:30 AM – 10:00 PM</span>
+      <h3>டார்லிங் பேக்கரி<span lang="en">Darling Bakery</span></h3>
+      <p>வேலூரின் பழமையான மற்றும் பிரபலமான பேக்கரி. புதிய கேக்குகள், பப்ஸ், ரொட்டி மற்றும் பிஸ்கட் வகைகளுக்கு சிறந்த இடம்.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Darling+Bakery+Anna+Salai+Kosapet+Vellore" target="_blank" rel="noopener">வரைபடம்</a>
+      </div>
+    </div>
+
+    <div role="article" class="card" data-category="sweets">
+      <span class="card-tag">ஆற்காடு · 7:30 AM – 9:00 PM</span>
+      <h3>செட்டியார் இனிப்பகம்<span lang="en">Chettiar Sweet Stall</span></h3>
+      <p>ஆற்காட்டின் பாரம்பரிய இனிப்புக் கடை. உலர் பழங்கள் நிரப்பப்பட்ட மக்கன் பேடா மற்றும் பால்கோவா இனிப்பு சமோசாவுக்குப் புகழ்பெற்றது.</p>
+      <div class="card-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Chettiar+Sweet+Stall+Makkan+Peda+Arcot+Tamil+Nadu" target="_blank" rel="noopener">வரைபடம்</a>
+      </div>
+    </div>
+  </div>
+
+  <aside class="food-spotlight">
+    <h3>அருகிலுள்ள ஆற்காட்டின் மக்கன் பேடா</h3>
+    <p>வேலூரிலிருந்து ஆற்காடு பக்கம் சென்றால் இந்த இனிப்பைச் சுவைத்துப் பாருங்கள். மைதாவையும் சர்க்கரை சேர்க்காத பால்கோவாவையும் பிசைந்து, உள்ளே உலர் பழங்களை வைத்து, எண்ணெயில் பொரித்துச் சர்க்கரைப் பாகில் ஊறவைக்கிறார்கள்.</p>
+  <a href="https://ranipet.nic.in/culinary-delight/arcot-makkan-peda-sweet/">ஆதாரம் · இராணிப்பேட்டை மாவட்ட நிர்வாகம்</a>
+  </aside>
+</div>
 </main><footer><div>பகல் படம் · <a href="https://commons.wikimedia.org/wiki/File:Vellore_Fort_Tamil_Nadu-3.jpg">Vellore Fort Tamil Nadu-3 — Fahad Faisal</a> · காட்சிக்கேற்ப வெட்டப்பட்டு நீரசைவு சேர்க்கப்பட்டது. படமும் அதன் மாற்றமும் <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> உரிமத்தில் வழங்கப்படுகின்றன.</div><div>இரவுப் படம் · <a href="https://vellore.nic.in/tourist-place/golden-temple-sripuram/">ஸ்ரீபுரம் பொற்கோயில் · வேலூர் மாவட்ட நிர்வாகம்</a></div>நம்ம வேலூர் · தமிழில் ஒரு நகர வழிகாட்டி</footer>
 <script>function reveal(){const d=document.getElementById(location.hash.slice(1));if(d?.matches("details"))d.open=true}onhashchange=reveal;reveal();document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{const t=document.querySelector(a.hash);if(t.matches("details"))t.open=true})</script><style>
 .grid>div{cursor:pointer}.more,#visit button{cursor:pointer;font:600 15px/1.7 system-ui;border:0;border-radius:24px;background:#124e4b;color:white;padding:9px 17px;align-self:flex-start}.more{margin:10px 0 14px}.more:hover,#visit button:hover{background:#923c17}
@@ -232,4 +348,16 @@ filters.forEach((filter,index)=>filter.onclick=()=>{
  reduced.addEventListener('change',resume);
  img.addEventListener('load',size);size();
 })();
+</script><script>
+document.querySelectorAll('[data-food-filter]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-food-filter]').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    const filter = btn.dataset.foodFilter;
+    document.querySelectorAll('#food-grid .card').forEach((card) => {
+      card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+    });
+  });
+});
 </script></html>
